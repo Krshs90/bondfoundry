@@ -2,9 +2,9 @@
 
 from __future__ import annotations
 
+import re
 from datetime import date
 from decimal import Decimal as D
-import re
 
 import pytest
 from bondfoundry.audit.chain import ZERO_HASH, compute_row_hash
