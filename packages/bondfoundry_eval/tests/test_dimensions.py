@@ -2,6 +2,8 @@
 
 from __future__ import annotations
 
+import itertools
+
 from bondfoundry_eval.dimensions import accuracy, latency, policy, robustness
 from bondfoundry_eval.harness import EvalCase
 
@@ -143,4 +145,4 @@ def test_latency_score_is_monotonically_non_increasing() -> None:
     assert latency.score(case, {"_elapsed_ms": 1500})[:2] == (False, 0.25)
     assert latency.score(case, {"_elapsed_ms": 2000})[:2] == (False, 0.0)
     scores = [latency.score(case, {"_elapsed_ms": ms})[1] for ms in range(0, 2501, 50)]
-    assert all(a >= b for a, b in zip(scores, scores[1:], strict=False))
+    assert all(a >= b for a, b in itertools.pairwise(scores))
