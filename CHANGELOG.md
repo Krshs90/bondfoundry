@@ -35,6 +35,7 @@ Notable changes to BondFoundry. The format follows
 
 ### Fixed
 
+- Eval latency scorer now decays smoothly from `0.5` at `max_ms` to `0.0` at `2 * max_ms` instead of jumping to `0.999` just over budget (#181).
 - `convention_for_currency` upper-cases and strips `currency` and `sector` before lookup, so
   `sector="corp"` no longer silently falls back to the plain USD convention and `"usd"` resolves
   instead of raising `KeyError` (#183).
