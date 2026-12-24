@@ -5,6 +5,12 @@ Notable changes to BondFoundry. The format follows
 
 ## [Unreleased]
 
+### Changed
+
+- README quickstart pins the valuation date so the example prices are reproducible, marks the
+  Claude Code MCP step optional, and notes that the policy check is a dry run
+  ([#255](https://github.com/esploro-group/bondfoundry/issues/255)).
+
 ### Added
 
 - Added a plugin icon for Claude Code and Codex using the existing BondFoundry logo

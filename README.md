@@ -52,13 +52,18 @@ cd bondfoundry
 uv sync
 
 # Price 10mm of a 4.25% 2033 bond at a flat 4.40% yield, with a parallel shift ladder
+# Expected with --valuation-date 2024-12-16: clean 99.2451, accrued 0.3757, dirty 99.6208
 uv run bondfoundry-desk price --coupon 4.25 --maturity 2033-11-15 --flat-yield 4.40 \
-  --notional 10000000 --ladder
+  --notional 10000000 --valuation-date 2024-12-16 --ladder
 
-# Ask the policy gate whether an LLM with the trader role may book a 25mm trade alone
+# Dry-run the policy gate (no trade is booked and no approval is queued):
+# $1,000,000 -> Allow; $1,000,001 -> RequireHumanApproval (policy.yaml#/clauses/MATERIALITY_OVER_THRESHOLD)
 uv run bondfoundry-desk policy --tool create_trade --actor-kind llm --role trader --notional 25000000
+```
 
-# Give Claude Code the same tools over MCP
+**Optional (requires Claude Code):** give Claude Code the same tools over MCP:
+
+```sh
 claude mcp add bondfoundry -- uv run --directory "$PWD" bondfoundry-mcp --mode desk
 ```
 
