@@ -10,6 +10,7 @@ from __future__ import annotations
 
 from dataclasses import dataclass
 from decimal import Decimal, InvalidOperation
+import re
 from typing import Any
 
 import simplefix
@@ -162,6 +163,25 @@ def _require(msg: simplefix.FixMessage, tag: int) -> str:
     return _decode(val, tag=tag)
 
 
+_ISIN_RE = re.compile(r"^[A-Z]{2}[A-Z0-9]{9}[0-9]$")
+
+
+def _is_valid_isin(value: str) -> bool:
+    """Validate an ISO 6166 ISIN (format and Luhn check digit)."""
+    if not _ISIN_RE.match(value):
+        return False
+    digits = "".join(str(ord(ch) - 55) if ch.isalpha() else ch for ch in value)
+    total = 0
+    for idx, ch in enumerate(reversed(digits)):
+        num = int(ch)
+        if idx % 2 == 1:
+            num *= 2
+            if num > 9:
+                num -= 9
+        total += num
+    return total % 10 == 0
+
+
 def _decimal(value: str, *, tag: int) -> Decimal:
     try:
         return Decimal(value)
@@ -238,6 +258,8 @@ def validate_new_order_single(msg: simplefix.FixMessage) -> ParsedNewOrder:
     isin = _require(msg, FixField.Symbol)
     if len(isin) != 12:
         raise FixValidationError(f"Symbol/ISIN must be 12 chars; got {isin!r}")
+    if not _is_valid_isin(isin):
+        raise FixValidationError(f"Symbol/ISIN is not a valid ISO 6166 ISIN; got {isin!r}")
 
     return ParsedNewOrder(
         cl_ord_id=_require(msg, FixField.ClOrdID),

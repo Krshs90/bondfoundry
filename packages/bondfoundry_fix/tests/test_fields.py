@@ -110,3 +110,19 @@ def test_non_ascii_cl_ord_id_rejected():
     with pytest.raises(FixValidationError, match="tag 11: value is not ASCII") as exc_info:
         validate_new_order_single(msg)
     assert exc_info.value.ref_msg_type == FixMsgType.NewOrderSingle
+
+
+@pytest.mark.parametrize(
+    "bad_isin",
+    [
+        "hello world!",
+        "            ",
+        "us912828n225",
+        "US912828N226",
+        "12912828N225",
+    ],
+)
+def test_invalid_isin_rejected(bad_isin):
+    msg = _new_order(isin=bad_isin)
+    with pytest.raises(FixValidationError, match="ISIN"):
+        validate_new_order_single(msg)
