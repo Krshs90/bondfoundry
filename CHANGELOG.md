@@ -5,6 +5,11 @@ Notable changes to BondFoundry. The format follows
 
 ## [Unreleased]
 
+### Fixed
+
+- `validate_new_order_single` now validates ISO 6166 ISIN format and Luhn check digits instead
+  of accepting any 12-character Symbol ([#247](https://github.com/esploro-group/bondfoundry/issues/247)).
+
 ### Added
 
 - Added a plugin icon for Claude Code and Codex using the existing BondFoundry logo

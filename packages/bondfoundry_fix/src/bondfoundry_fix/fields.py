@@ -8,9 +8,9 @@ schema layer for FIX, analogous to ``mcp_server/schema.py``.
 
 from __future__ import annotations
 
+import re
 from dataclasses import dataclass
 from decimal import Decimal, InvalidOperation
-import re
 from typing import Any
 
 import simplefix
